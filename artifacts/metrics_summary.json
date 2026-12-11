@@ -1,0 +1,431 @@
+{
+  "dataset": {
+    "raw_rows": 3501,
+    "raw_cols": 13,
+    "duplicates_removed": 0,
+    "station_variants_raw": 13,
+    "invalid_dates": 1,
+    "tidak_ada_data_rows": 20,
+    "anom_baik_rows": 19,
+    "anom_sedang_rows": 2,
+    "valid_daily_rows": 3480,
+    "sequential_rows": 3456,
+    "train_rows": 2706,
+    "train_pos": 259,
+    "test_rows": 750,
+    "test_pos": 78,
+    "missing_table": [
+      {
+        "Kolom": "periode_data",
+        "Tipe_Data": "int64",
+        "Missing_NaN": 0,
+        "Persentase_Missing (%)": 0.0
+      },
+      {
+        "Kolom": "bulan",
+        "Tipe_Data": "int64",
+        "Missing_NaN": 0,
+        "Persentase_Missing (%)": 0.0
+      },
+      {
+        "Kolom": "tanggal",
+        "Tipe_Data": "int64",
+        "Missing_NaN": 0,
+        "Persentase_Missing (%)": 0.0
+      },
+      {
+        "Kolom": "stasiun",
+        "Tipe_Data": "object",
+        "Missing_NaN": 0,
+        "Persentase_Missing (%)": 0.0
+      },
+      {
+        "Kolom": "pm_sepuluh",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 264,
+        "Persentase_Missing (%)": 7.54
+      },
+      {
+        "Kolom": "pm_duakomalima",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 61,
+        "Persentase_Missing (%)": 1.74
+      },
+      {
+        "Kolom": "sulfur_dioksida",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 56,
+        "Persentase_Missing (%)": 1.6
+      },
+      {
+        "Kolom": "karbon_monoksida",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 50,
+        "Persentase_Missing (%)": 1.43
+      },
+      {
+        "Kolom": "ozon",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 46,
+        "Persentase_Missing (%)": 1.31
+      },
+      {
+        "Kolom": "nitrogen_dioksida",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 69,
+        "Persentase_Missing (%)": 1.97
+      },
+      {
+        "Kolom": "max",
+        "Tipe_Data": "float64",
+        "Missing_NaN": 8,
+        "Persentase_Missing (%)": 0.23
+      },
+      {
+        "Kolom": "parameter_pencemar_kritis",
+        "Tipe_Data": "object",
+        "Missing_NaN": 65,
+        "Persentase_Missing (%)": 1.86
+      },
+      {
+        "Kolom": "kategori",
+        "Tipe_Data": "object",
+        "Missing_NaN": 1,
+        "Persentase_Missing (%)": 0.03
+      }
+    ],
+    "station_summary": [
+      {
+        "stasiun_clean": "DKI1 Bundaran HI",
+        "Observasi": 699,
+        "Hari_Tidak_Sehat": 45,
+        "Persentase_Tidak_Sehat": 6.44,
+        "Rata2_PM25": 72.36,
+        "Rata2_PM10": 48.25
+      },
+      {
+        "stasiun_clean": "DKI2 Kelapa Gading",
+        "Observasi": 697,
+        "Hari_Tidak_Sehat": 69,
+        "Persentase_Tidak_Sehat": 9.9,
+        "Rata2_PM25": 72.44,
+        "Rata2_PM10": 52.32
+      },
+      {
+        "stasiun_clean": "DKI3 Jagakarsa",
+        "Observasi": 696,
+        "Hari_Tidak_Sehat": 34,
+        "Persentase_Tidak_Sehat": 4.89,
+        "Rata2_PM25": 68.32,
+        "Rata2_PM10": 46.69
+      },
+      {
+        "stasiun_clean": "DKI4 Lubang Buaya",
+        "Observasi": 690,
+        "Hari_Tidak_Sehat": 80,
+        "Persentase_Tidak_Sehat": 11.59,
+        "Rata2_PM25": 67.55,
+        "Rata2_PM10": 57.64
+      },
+      {
+        "stasiun_clean": "DKI5 Kebon Jeruk",
+        "Observasi": 698,
+        "Hari_Tidak_Sehat": 114,
+        "Persentase_Tidak_Sehat": 16.33,
+        "Rata2_PM25": 76.38,
+        "Rata2_PM10": 39.66
+      }
+    ]
+  },
+  "best_params": {
+    "clf__n_estimators": 200,
+    "clf__min_samples_leaf": 16,
+    "clf__max_features": "sqrt",
+    "clf__max_depth": 12
+  },
+  "best_cv_roc_auc": 0.8272,
+  "optimal_threshold": 0.4615,
+  "cv_results": [
+    {
+      "Model": "Random Forest (Balanced)",
+      "CV_ROC_AUC": 0.8243,
+      "CV_ROC_AUC_STD": 0.0259,
+      "CV_PR_AUC": 0.3291,
+      "CV_F1": 0.3648,
+      "CV_Precision": 0.2951,
+      "CV_Recall": 0.4861,
+      "CV_Accuracy": 0.8423
+    },
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "CV_ROC_AUC": 0.8212,
+      "CV_ROC_AUC_STD": 0.0304,
+      "CV_PR_AUC": 0.3203,
+      "CV_F1": 0.3644,
+      "CV_Precision": 0.2493,
+      "CV_Recall": 0.7519,
+      "CV_Accuracy": 0.7447
+    },
+    {
+      "Model": "Logistic Regression + SMOTE",
+      "CV_ROC_AUC": 0.8166,
+      "CV_ROC_AUC_STD": 0.0274,
+      "CV_PR_AUC": 0.3141,
+      "CV_F1": 0.3605,
+      "CV_Precision": 0.2505,
+      "CV_Recall": 0.7297,
+      "CV_Accuracy": 0.7487
+    },
+    {
+      "Model": "HistGradientBoosting (Balanced)",
+      "CV_ROC_AUC": 0.8044,
+      "CV_ROC_AUC_STD": 0.0323,
+      "CV_PR_AUC": 0.3167,
+      "CV_F1": 0.3784,
+      "CV_Precision": 0.2768,
+      "CV_Recall": 0.6159,
+      "CV_Accuracy": 0.8127
+    }
+  ],
+  "test_results": [
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "Threshold": 0.5,
+      "ROC_AUC": 0.8007,
+      "PR_AUC": 0.3319,
+      "F1_Score": 0.323,
+      "Precision": 0.1983,
+      "Recall": 0.8718,
+      "Accuracy": 0.62
+    },
+    {
+      "Model": "Logistic Regression + SMOTE",
+      "Threshold": 0.5,
+      "ROC_AUC": 0.7965,
+      "PR_AUC": 0.3399,
+      "F1_Score": 0.3131,
+      "Precision": 0.1914,
+      "Recall": 0.859,
+      "Accuracy": 0.608
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "Threshold": 0.5,
+      "ROC_AUC": 0.8236,
+      "PR_AUC": 0.4088,
+      "F1_Score": 0.4038,
+      "Precision": 0.3185,
+      "Recall": 0.5513,
+      "Accuracy": 0.8307
+    },
+    {
+      "Model": "HistGradientBoosting (Balanced)",
+      "Threshold": 0.5,
+      "ROC_AUC": 0.7831,
+      "PR_AUC": 0.2916,
+      "F1_Score": 0.3728,
+      "Precision": 0.2587,
+      "Recall": 0.6667,
+      "Accuracy": 0.7667
+    },
+    {
+      "Model": "Random Forest (Tuned, t=0.50)",
+      "Threshold": 0.5,
+      "ROC_AUC": 0.8284,
+      "PR_AUC": 0.4036,
+      "F1_Score": 0.4018,
+      "Precision": 0.3082,
+      "Recall": 0.5769,
+      "Accuracy": 0.8213
+    },
+    {
+      "Model": "Random Forest (Tuned, t=0.46)",
+      "Threshold": 0.4615,
+      "ROC_AUC": 0.8284,
+      "PR_AUC": 0.4036,
+      "F1_Score": 0.4065,
+      "Precision": 0.2976,
+      "Recall": 0.641,
+      "Accuracy": 0.8053
+    }
+  ],
+  "cm_default": [
+    [
+      571,
+      101
+    ],
+    [
+      33,
+      45
+    ]
+  ],
+  "cm_optimal": [
+    [
+      554,
+      118
+    ],
+    [
+      28,
+      50
+    ]
+  ],
+  "top_features": [
+    {
+      "Fitur": "pm_duakomalima",
+      "Importance_Mean": 0.03633,
+      "Importance_Std": 0.00761
+    },
+    {
+      "Fitur": "pm_duakomalima_roll3",
+      "Importance_Mean": 0.02292,
+      "Importance_Std": 0.00681
+    },
+    {
+      "Fitur": "pm_duakomalima_roll7",
+      "Importance_Mean": 0.02143,
+      "Importance_Std": 0.00915
+    },
+    {
+      "Fitur": "bulan_cos",
+      "Importance_Mean": 0.01046,
+      "Importance_Std": 0.00276
+    },
+    {
+      "Fitur": "pm_duakomalima_lag1",
+      "Importance_Mean": 0.00867,
+      "Importance_Std": 0.00372
+    },
+    {
+      "Fitur": "karbon_monoksida_diff1",
+      "Importance_Mean": 0.00342,
+      "Importance_Std": 0.00116
+    },
+    {
+      "Fitur": "is_unhealthy_today",
+      "Importance_Mean": 0.0031,
+      "Importance_Std": 0.00135
+    },
+    {
+      "Fitur": "stasiun_clean",
+      "Importance_Mean": 0.00218,
+      "Importance_Std": 0.00085
+    },
+    {
+      "Fitur": "ozon",
+      "Importance_Mean": 0.00205,
+      "Importance_Std": 0.00102
+    },
+    {
+      "Fitur": "pm_sepuluh",
+      "Importance_Mean": 0.00199,
+      "Importance_Std": 0.00119
+    },
+    {
+      "Fitur": "ozon_diff1",
+      "Importance_Mean": 0.00195,
+      "Importance_Std": 0.00077
+    },
+    {
+      "Fitur": "ozon_roll7",
+      "Importance_Mean": 0.00194,
+      "Importance_Std": 0.00088
+    },
+    {
+      "Fitur": "pm_sepuluh_diff1",
+      "Importance_Mean": 0.0019,
+      "Importance_Std": 0.00082
+    },
+    {
+      "Fitur": "nitrogen_dioksida_roll7",
+      "Importance_Mean": 0.00151,
+      "Importance_Std": 0.00133
+    },
+    {
+      "Fitur": "sulfur_dioksida_roll3",
+      "Importance_Mean": 0.00139,
+      "Importance_Std": 0.00125
+    }
+  ],
+  "decile_lift": [
+    {
+      "decile": "D1",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 28,
+      "Proporsi_Tidak_Sehat (%)": 37.33,
+      "Cum_Gain (%)": 35.9,
+      "Lift": 3.59
+    },
+    {
+      "decile": "D2",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 18,
+      "Proporsi_Tidak_Sehat (%)": 24.0,
+      "Cum_Gain (%)": 58.97,
+      "Lift": 2.31
+    },
+    {
+      "decile": "D3",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 12,
+      "Proporsi_Tidak_Sehat (%)": 16.0,
+      "Cum_Gain (%)": 74.36,
+      "Lift": 1.54
+    },
+    {
+      "decile": "D4",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 7,
+      "Proporsi_Tidak_Sehat (%)": 9.33,
+      "Cum_Gain (%)": 83.33,
+      "Lift": 0.9
+    },
+    {
+      "decile": "D5",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 8,
+      "Proporsi_Tidak_Sehat (%)": 10.67,
+      "Cum_Gain (%)": 93.59,
+      "Lift": 1.03
+    },
+    {
+      "decile": "D6",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 2,
+      "Proporsi_Tidak_Sehat (%)": 2.67,
+      "Cum_Gain (%)": 96.15,
+      "Lift": 0.26
+    },
+    {
+      "decile": "D7",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 1,
+      "Proporsi_Tidak_Sehat (%)": 1.33,
+      "Cum_Gain (%)": 97.44,
+      "Lift": 0.13
+    },
+    {
+      "decile": "D8",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 0,
+      "Proporsi_Tidak_Sehat (%)": 0.0,
+      "Cum_Gain (%)": 97.44,
+      "Lift": 0.0
+    },
+    {
+      "decile": "D9",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 2,
+      "Proporsi_Tidak_Sehat (%)": 2.67,
+      "Cum_Gain (%)": 100.0,
+      "Lift": 0.26
+    },
+    {
+      "decile": "D10",
+      "Total_Hari_Stasiun": 75,
+      "Hari_Tidak_Sehat": 0,
+      "Proporsi_Tidak_Sehat (%)": 0.0,
+      "Cum_Gain (%)": 100.0,
+      "Lift": 0.0
+    }
+  ]
+}

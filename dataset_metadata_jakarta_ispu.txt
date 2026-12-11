@@ -1,0 +1,29 @@
+METADATA SUMBER DATASET RIIL INDONESIA
+======================================
+
+1. Judul Dataset:
+   Data Indeks Standar Pencemar Udara (ISPU) di Provinsi DKI Jakarta (Periode Januari 2024 – November 2025)
+
+2. Instansi Produsen Data & Portal Open Data Resmi:
+   - Produsen Data: Dinas Lingkungan Hidup (DLH) Provinsi DKI Jakarta
+   - Portal Resmi: Satu Data Jakarta (https://satudata.jakarta.go.id/open-data/detail/data-indeks-standar-pencemar-udara-ispu-di-provinsi-dki-jakarta)
+   - Endpoint API Resmi: https://ws.jakarta.go.id/gateway/DataPortalSatuDataJakarta/1.0/satudata?kategori=dataset&tipe=detail&url=data-indeks-standar-pencemar-udara-ispu-di-provinsi-dki-jakarta
+   - Sumber Asli Diunduh: data-indeks-standar-pencemar-udara-(ispu)-di-provinsi-dki-jakarta-komponen-data.xlsx (Sheet: 'Data', diekspor apa adanya tanpa modifikasi ke FP-DM-D082-02-DATASET.csv)
+
+3. Regulasi Acuan ISPU Nasional:
+   - Peraturan Menteri Lingkungan Hidup dan Kehutanan (Permen LHK) RI No. P.14/MENLHK/SETJEN/KUM.1/7/2020 tentang Indeks Standar Pencemar Udara (Kategori: BAIK 0-50, SEDANG 51-100, TIDAK SEHAT 101-200, SANGAT TIDAK SEHAT 201-300, BERBAHAYA >300).
+
+4. Dimensi & Deskripsi Atribut Mentah (3.501 baris x 13 kolom):
+   - periode_data            : Kode tahun-bulan pengukuran (YYYYMM, 202401 s.d. 202511)
+   - bulan                   : Bulan pengukuran (1–12)
+   - tanggal                 : Tanggal dalam bulan (1–31; mengandung 1 anomali kalender 2025-09-31)
+   - stasiun                 : Nama Stasiun Pemantau Kualitas Udara / SPKU DKI1–DKI5 (mengandung 13 variasi teks tidak konsisten)
+   - pm_sepuluh              : Indeks PM10 (partikulat <= 10 mikron)
+   - pm_duakomalima          : Indeks PM2.5 (partikulat <= 2.5 mikron)
+   - sulfur_dioksida         : Indeks SO2
+   - karbon_monoksida        : Indeks CO
+   - ozon                    : Indeks O3
+   - nitrogen_dioksida       : Indeks NO2
+   - max                     : Nilai indeks polutan tertinggi pada hari tersebut
+   - parameter_pencemar_kritis : Parameter polutan penentu nilai maksimum (PM25, SO2, PM10, O3, NO2, CO)
+   - kategori                : Kategori status mutu udara (SEDANG, BAIK, TIDAK SEHAT, SANGAT TIDAK SEHAT, TIDAK ADA DATA, NaN)
