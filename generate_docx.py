@@ -590,22 +590,21 @@ def generate_link_docx():
         ],
         ["Nama Aplikasi", "Dashboard Data Mining: Sistem Peringatan Dini Kualitas Udara (ISPU) DKI Jakarta"],
         ["File Utama Aplikasi", "app.py (tersedia pada repositori proyek)"],
-        ["Link Aplikasi Streamlit Cloud", "[ISI URL STREAMLIT CLOUD ANDA SETELAH DEPLOY]\nContoh: https://fp-dm-d082-02-ispu.streamlit.app"],
+        ["Link Aplikasi Streamlit Cloud", "https://datamining-ispu-d082-02.streamlit.app"],
+        ["Repositori GitHub", "https://github.com/rurururu01/datamining-ISPU"],
         ["Alamat Lokal (Local Preview)", "http://localhost:8501 (perintah: streamlit run app.py)"]
     ]
     add_styled_table(doc, ["Komponen", "Keterangan"], rows, col_widths_cm=[5.2, 11.4], left_cols=(0, 1))
 
     add_subbab(doc, "Fitur Visualisasi yang Tersedia di Aplikasi Streamlit:")
-    add_bullet(doc, "Profil dataset riil Satu Data Jakarta (3.501 baris), audit missing values, 13 variasi nama stasiun, tanggal invalid 2025-09-31, dan anomali pelabelan.", bold_prefix="1. Tab Data Understanding & Audit: ")
-    add_bullet(doc, "Filter interaktif Stasiun SPKU dan Tahun, grafik proporsi hari tidak sehat, tren bulanan PM2.5, serta korelasi antar-polutan.", bold_prefix="2. Tab Exploratory Data Analysis (EDA): ")
-    add_bullet(doc, "Tabel hasil 5-Fold StratifiedGroupKFold dan Out-of-Time Test Set (ROC-AUC, PR-AUC, F1, Precision, Recall), kurva ROC/PR, serta Confusion Matrix.", bold_prefix="3. Tab Evaluasi & Komparasi Model: ")
-    add_bullet(doc, "Top 15 Permutation Feature Importance serta Cumulative Gains & Decile Lift Chart.", bold_prefix="4. Tab Interpretasi & Dampak Dini: ")
-    add_bullet(doc, "Formulir interaktif input polutan hari ini & kemarin untuk memprediksi risiko udara TIDAK SEHAT+ esok hari (t+1).", bold_prefix="5. Tab Simulator Peringatan Dini: ")
+    add_bullet(doc, "Ikhtisar KPI, peta 5 titik SPKU DKI Jakarta, tren bulanan PM2.5, dan peringkat risiko stasiun.", bold_prefix="1. Halaman Ringkasan & Peta: ")
+    add_bullet(doc, "Formulir interaktif input polutan hari ini & kemarin untuk memprediksi risiko udara TIDAK SEHAT+ esok hari (t+1) beserta gauge probabilitas.", bold_prefix="2. Halaman Simulator Prediksi: ")
+    add_bullet(doc, "Audit missing values, 13 variasi nama stasiun, tanggal invalid 2025-09-31, anomali pelabelan, serta grafik EDA interaktif (distribusi kategori, korelasi polutan, sebaran PM2.5).", bold_prefix="3. Halaman Audit Data & EDA: ")
+    add_bullet(doc, "Tabel 5-Fold StratifiedGroupKFold dan Out-of-Time Test Set, kurva ROC/PR, Confusion Matrix dengan threshold interaktif.", bold_prefix="4. Halaman Evaluasi Model: ")
+    add_bullet(doc, "Top 15 Permutation Feature Importance serta Cumulative Gain & Decile Lift.", bold_prefix="5. Halaman Interpretasi & Lift: ")
 
-    add_subbab(doc, "Panduan Singkat Deploy Gratis ke Streamlit Community Cloud:")
-    add_bullet(doc, "Unggah seluruh file proyek (app.py, requirements.txt, FP-DM-D082-02-DATASET.csv, dan folder artifacts/) ke repositori GitHub.")
-    add_bullet(doc, "Masuk ke https://share.streamlit.io menggunakan akun GitHub, klik 'New app', lalu pilih repositori dan file utama 'app.py'.")
-    add_bullet(doc, "Salin URL publik yang muncul ke kolom 'Link Aplikasi Streamlit Cloud' di dokumen ini, lalu ekspor ke format PDF (FP-DM-D082-02-LINKSTREAMLIT.pdf).")
+    add_subbab(doc, "Informasi Deployment:")
+    add_bullet(doc, "Aplikasi di-deploy di Streamlit Community Cloud dari repositori GitHub di atas (branch main, file utama app.py, Python 3.12).")
 
     doc.save(LINK_DOCX)
     print("Generated:", LINK_DOCX)
