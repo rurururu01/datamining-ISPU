@@ -11,14 +11,20 @@ Repositori proyek ini berisi implementasi lengkap **Final Project Data Mining** 
 
 ## 2. Daftar File Luaran (Kelas D082 — Kelompok 02)
 Sesuai ketentuan penamaan `FP-DM-[KELAS]-[NO. KELOMPOK]-[JENIS LUARAN]`:
-- `FP-DM-D082-02-DATASET.csv` — Dataset mentah asli ISPU DKI Jakarta (sebelum Data Preparation).
-- `FP-DM-D082-02-KODEPROGRAM.ipynb` — Notebook Python lengkap (CRISP-DM: Data Understanding & Audit, Data Preparation bebas data leakage, StratifiedGroupKFold CV, Tuning, Evaluasi Out-of-Time Test, dan Lift Analysis) beserta output eksekusi aktual.
+- `FP-DM-D082-02-DATASET.csv` — Dataset mentah asli ISPU DKI Jakarta dalam format `.csv` (sebelum Data Preparation).
+- `data-indeks-standar-pencemar-udara-(ispu)-di-provinsi-dki-jakarta-komponen-data.xlsx` — File `.xlsx` mentah asli dari portal Satu Data Jakarta sebelum dikonversi ke `.csv`.
+- `FP-DM-D082-02-KODEPROGRAM.ipynb` — Notebook Python utama yang berisi proses lengkap CRISP-DM (Data Understanding & Audit, Data Preparation bebas data leakage, StratifiedGroupKFold CV, Tuning, Evaluasi Out-of-Time Test, dan Lift Analysis) beserta output eksekusi aktual.
 - `FP-DM-D082-02-REPORT.docx` — Laporan Final Project lengkap (BAB I – BAB V + Daftar Pustaka, siap ekspor ke `FP-DM-D082-02-REPORT.pdf`).
 - `FP-DM-D082-02-LINKSTREAMLIT.docx` — Dokumen tautan dan panduan akses aplikasi Streamlit (siap ekspor ke `FP-DM-D082-02-LINKSTREAMLIT.pdf`).
 - `app.py` — Aplikasi dashboard interaktif Streamlit untuk visualisasi EDA, perbandingan performa model, interpretasi fitur, analisis lift peringatan dini, dan simulator prediksi.
+- `build_and_execute_notebook.py` — Script pembantu untuk membangun dan mengeksekusi ulang seluruh sel pada `FP-DM-D082-02-KODEPROGRAM.ipynb` serta menyimpan artefak model.
+- `generate_docx.py` — Script pembantu untuk menyusun `FP-DM-D082-02-REPORT.docx` dan `FP-DM-D082-02-LINKSTREAMLIT.docx` berdasarkan hasil eksekusi aktual.
 - `artifacts/` — Model terlatih (`best_model.joblib`), ringkasan metrik (`metrics_summary.json`), dan grafik hasil eksekusi (`*.png`).
 
-## 3. Cara Menjalankan Secara Lokal
+## 3. Aplikasi Live & Cara Menjalankan Secara Lokal
+- **Aplikasi Live (Streamlit Community Cloud):** https://datamining-ispu-d082-02.streamlit.app
+
+Untuk menjalankan secara lokal:
 1. Instal dependensi:
    ```bash
    pip install -r requirements.txt
@@ -27,4 +33,3 @@ Sesuai ketentuan penamaan `FP-DM-[KELAS]-[NO. KELOMPOK]-[JENIS LUARAN]`:
    ```bash
    streamlit run app.py
    ```
-3. (Opsional) Deploy gratis ke **Streamlit Community Cloud** melalui `share.streamlit.io` dengan menghubungkan repositori GitHub dan memilih file utama `app.py`, lalu cantumkan URL publiknya di `FP-DM-D082-02-LINKSTREAMLIT.docx` sebelum diekspor ke PDF.
